@@ -1,4 +1,4 @@
-name: Build VoleyStream APK
+ame: Build VoleyStream APK
 
 on:
   push:
@@ -27,6 +27,10 @@ jobs:
 
       - name: Build Debug APK
         run: |
+          if [ ! -f ./gradlew ]; then
+            sudo apt-get update -y && sudo apt-get install -y gradle
+            gradle wrapper --gradle-version 8.7 --distribution-type bin
+          fi
           chmod +x ./gradlew
           ./gradlew assembleDebug
 
