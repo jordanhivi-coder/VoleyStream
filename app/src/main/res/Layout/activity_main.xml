@@ -6,7 +6,7 @@
     android:background="#000000">
 
     <!-- Vista previa de la cámara -->
-    <com.pedro.library.view.OpenGlView
+    <SurfaceView
         android:id="@+id/glView"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
