@@ -1,11 +1,41 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+name: Build VoleyStream APK
 
-    <SurfaceView
-        android:id="@+id/glview"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent" />
+on:
+  push:
+    branches: [ "**" ]
+  workflow_dispatch:
 
-</FrameLayout>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Configure Android SDK environment
+        run: |
+          echo "ANDROID_HOME=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=/usr/local/lib/android/sdk" >> "$GITHUB_ENV"
+          echo "/usr/local/lib/android/sdk/platform-tools" >> "$GITHUB_PATH"
+
+      - name: Build Debug APK
+        run: |
+          if [ ! -f ./gradlew ]; then
+            sudo apt-get update -y && sudo apt-get install -y gradle
+            gradle wrapper --gradle-version 8.7 --distribution-type bin
+          fi
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoleyStream-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
