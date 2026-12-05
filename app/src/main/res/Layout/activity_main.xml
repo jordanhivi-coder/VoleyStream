@@ -1,0 +1,238 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#000000">
+
+    <!-- Vista previa de la cámara -->
+    <com.pedro.library.view.OpenGlView
+        android:id="@+id/glView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Marcador estilo SportCam (esquina superior izquierda) -->
+    <LinearLayout
+        android:id="@+id/scoreboardOverlay"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|start"
+        android:layout_margin="12dp"
+        android:background="#CC111418"
+        android:orientation="vertical"
+        android:padding="8dp">
+
+        <!-- Fila Equipo A -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/colorTeamA"
+                android:layout_width="6dp"
+                android:layout_height="22dp"
+                android:background="#1E88E5" />
+
+            <TextView
+                android:id="@+id/serveA"
+                android:layout_width="14dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text="•"
+                android:textColor="#FFD54F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNameA"
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="LOCAL"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSetsA"
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:background="#263238"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#90CAF9"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvScoreA"
+                android:layout_width="34dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:background="#1E88E5"
+                android:gravity="center"
+                android:text="00"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Fila Equipo B -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <View
+                android:id="@+id/colorTeamB"
+                android:layout_width="6dp"
+                android:layout_height="22dp"
+                android:background="#E53935" />
+
+            <TextView
+                android:id="@+id/serveB"
+                android:layout_width="14dp"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:text=""
+                android:textColor="#FFD54F"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvNameB"
+                android:layout_width="110dp"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="VISITANTE"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSetsB"
+                android:layout_width="22dp"
+                android:layout_height="wrap_content"
+                android:background="#263238"
+                android:gravity="center"
+                android:text="0"
+                android:textColor="#EF9A9A"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvScoreB"
+                android:layout_width="34dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="2dp"
+                android:background="#E53935"
+                android:gravity="center"
+                android:text="00"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tvSetInfo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="SET 1  •  S: Sets  |  P: Ptos"
+            android:textColor="#B0BEC5"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Código QR + IP para control remoto desde otro teléfono (esquina superior derecha) -->
+    <LinearLayout
+        android:id="@+id/qrPanel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|end"
+        android:layout_margin="12dp"
+        android:background="#CC111418"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="6dp">
+
+        <ImageView
+            android:id="@+id/ivQrRemote"
+            android:layout_width="84dp"
+            android:layout_height="84dp"
+            android:background="#FFFFFF"
+            android:padding="3dp" />
+
+        <TextView
+            android:id="@+id/tvRemoteUrl"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Mando QR"
+            android:textColor="#ECEFF1"
+            android:textSize="10sp" />
+    </LinearLayout>
+
+    <!-- Panel inferior de RTMP y controles rápidos -->
+    <LinearLayout
+        android:id="@+id/controlsBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:background="#B3000000"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="8dp">
+
+        <EditText
+            android:id="@+id/etRtmpUrl"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:background="#22FFFFFF"
+            android:hint="rtmp://a.rtmp.youtube.com/live2/CLAVE"
+            android:inputType="textUri"
+            android:paddingHorizontal="10dp"
+            android:singleLine="true"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#90A4AE"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnToggleStream"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#2E7D32"
+            android:text="EN VIVO"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnSwitchCam"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#37474F"
+            android:text="CÁMARA"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnConfigMatch"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:backgroundTint="#1565C0"
+            android:text="EQUIPOS"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+</FrameLayout>
